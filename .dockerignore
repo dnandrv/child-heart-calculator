@@ -1,0 +1,7 @@
+.git
+.playwright-mcp
+tests
+calculator-home.png
+*.docx
+*.csv
+.DS_Store

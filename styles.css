@@ -1,0 +1,469 @@
+:root {
+  --bg: #eef6f4;
+  --panel: rgba(248, 253, 252, 0.95);
+  --panel-strong: #ffffff;
+  --ink: #143036;
+  --muted: #55727a;
+  --accent: #1c8c7a;
+  --accent-dark: #136557;
+  --line: rgba(20, 48, 54, 0.12);
+  --error: #b42318;
+  --success-bg: #ecfaf4;
+  --shadow: 0 22px 60px rgba(20, 48, 54, 0.12);
+  --radius-xl: 30px;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(28, 140, 122, 0.2), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(234, 150, 94, 0.18), transparent 28%),
+    linear-gradient(180deg, #f6fbfa 0%, var(--bg) 100%);
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero-card,
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+
+.hero-card {
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.eyebrow,
+.panel-kicker {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.1;
+}
+
+h1 {
+  max-width: none;
+  font-size: clamp(2.3rem, 5vw, 4.4rem);
+  text-align: center;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+}
+
+.lead,
+.disclaimer,
+.panel-note,
+.result-text,
+.result-placeholder {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.lead {
+  max-width: 72ch;
+  margin: 20px 0 12px;
+  font-size: 1.06rem;
+}
+
+.disclaimer {
+  margin: 0;
+  max-width: 66ch;
+}
+
+.content-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel {
+  padding: 28px;
+}
+
+.panel-heading {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.panel-note {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.field-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-card {
+  padding: 0;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.field-card > label:not(.checkbox-card) {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.field-card:hover {
+  border-color: rgba(28, 140, 122, 0.24);
+  box-shadow: 0 16px 30px rgba(20, 48, 54, 0.08);
+  transform: translateY(-1px);
+}
+
+.field-card:has(.checkbox-input:checked),
+.field-card:has(select:focus) {
+  border-color: rgba(28, 140, 122, 0.4);
+  background: linear-gradient(180deg, #ffffff 0%, #f4fcf9 100%);
+}
+
+.field-card .checkbox-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 0;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.checkbox-input {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin-top: 0;
+  accent-color: var(--accent);
+  justify-self: end;
+}
+
+.checkbox-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.checkbox-copy {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.checkbox-caption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.field-card small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.field-card select {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid rgba(20, 48, 54, 0.14);
+  border-radius: var(--radius-md);
+  background: #fdfefe;
+  color: var(--ink);
+}
+
+.field-card[data-field="cerebralIschemia"] {
+  padding: 18px 20px;
+}
+
+.field-card select:focus-visible,
+.checkbox-input:focus-visible,
+.primary-button:focus-visible,
+.secondary-button:focus-visible {
+  outline: 3px solid rgba(186, 74, 0, 0.28);
+  outline-offset: 2px;
+}
+
+.field-card.is-invalid {
+  border-color: rgba(180, 35, 24, 0.34);
+  background: rgba(180, 35, 24, 0.04);
+}
+
+.field-error {
+  min-height: 1.2rem;
+  margin: 0;
+  padding: 0 16px 14px;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--accent) 0%, #3ea28f 100%);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(28, 140, 122, 0.24);
+}
+
+.secondary-button {
+  background: rgba(19, 33, 43, 0.08);
+  color: var(--ink);
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-1px);
+}
+
+.result-placeholder,
+.result-card {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+}
+
+.result-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, var(--success-bg) 100%);
+}
+
+.is-hidden {
+  display: none;
+}
+
+.result-label {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+}
+
+.result-value {
+  margin: 12px 0 8px;
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  line-height: 0.95;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.result-text {
+  margin: 0 0 20px;
+}
+
+.result-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.result-metrics div {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.result-metrics dt {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.result-metrics dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.model-panel {
+  margin-top: 24px;
+}
+
+.reference-details {
+  width: 100%;
+}
+
+.reference-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.reference-summary::-webkit-details-marker {
+  display: none;
+}
+
+.reference-title {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.reference-toggle {
+  flex: 0 0 auto;
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.reference-details[open] .reference-toggle {
+  font-size: 0;
+}
+
+.reference-details[open] .reference-toggle::after {
+  content: "Свернуть";
+  font-size: 0.96rem;
+}
+
+.reference-content {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.reference-copy {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.reference-copy p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.formula-box {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px dashed rgba(19, 33, 43, 0.18);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.45);
+  overflow-wrap: anywhere;
+}
+
+.formula-box code {
+  font-family: "SFMono-Regular", "Consolas", monospace;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.coefficients-table {
+  margin-top: 20px;
+  overflow: auto;
+}
+
+.coefficients-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.coefficients-table th,
+.coefficients-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.coefficients-table th {
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 700px) {
+  .page-shell {
+    width: min(100% - 20px, 1200px);
+    padding-top: 18px;
+  }
+
+  .hero-card,
+  .panel {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .panel-heading {
+    flex-direction: column;
+    margin-bottom: 18px;
+  }
+
+  .result-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .checkbox-input {
+    width: 26px;
+    height: 26px;
+  }
+}

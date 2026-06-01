@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Калькулятор риска утолщения КИМ ОСА</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ba4a00'/%3E%3Cpath d='M14 33h10l5-12 8 24 5-12h8' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Мини-калькулятор</p>
+        <h1>Оценка вероятности<br />изменений сосудистой стенки</h1>
+        <p class="lead">
+          Данная страница помогает быстро посчитать вероятность изменений по
+          данным ребёнка и матери на основе модели.
+        </p>
+        <p class="disclaimer">
+          Результат показывает только расчёт по модели и не является
+          медицинским диагнозом.
+        </p>
+      </section>
+
+      <div class="content-stack">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Ввод данных</p>
+              <h2>Отметьте подходящие факторы</h2>
+            </div>
+            <p class="panel-note">
+              Просто поставьте галочки там, где фактор был, и выберите код для
+              пункта «Гипоксически-ишемическое поражение ЦНС», если он известен
+              по исходным данным.
+            </p>
+          </div>
+
+          <form id="risk-form" novalidate>
+            <div id="form-fields" class="field-grid"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-button">Рассчитать</button>
+              <button type="reset" class="secondary-button">Сбросить</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Вывод</p>
+              <h2>Результат расчёта</h2>
+            </div>
+          </div>
+
+          <div id="result-empty" class="result-placeholder">
+            Заполните форму и нажмите «Рассчитать», чтобы увидеть результат.
+          </div>
+
+          <div id="result-card" class="result-card is-hidden" aria-live="polite">
+            <p class="result-label">Расчётная вероятность по модели</p>
+            <p id="result-probability" class="result-value">0%</p>
+            <p id="result-interpretation" class="result-text"></p>
+            <dl class="result-metrics">
+              <div>
+                <dt>Служебное значение z</dt>
+                <dd id="result-logit">0</dd>
+              </div>
+              <div>
+                <dt>Точное значение вероятности</dt>
+                <dd id="result-fraction">0</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel model-panel">
+        <details class="reference-details">
+          <summary class="reference-summary">
+            <span>
+              <span class="panel-kicker">Для справки</span>
+              <span class="reference-title">О модели и данных исследования</span>
+            </span>
+            <span class="reference-toggle" aria-hidden="true">Развернуть</span>
+          </summary>
+
+          <div class="reference-content">
+            <div class="reference-copy">
+              <p>
+                Калькулятор основан на модели, которая оценивает вероятность
+                утолщения комплекса интима-медиа общей сонной артерии у детей.
+              </p>
+              <p>
+                В материалах исследования пороговое значение указано как
+                <strong>0,43 мм</strong>: ниже этого уровня дети относились к
+                группе без отклонений, а при значении <strong>0,43 мм и
+                выше</strong> — к группе риска.
+              </p>
+              <p>
+                Для расчёта использовалась выборка из <strong>173
+                наблюдений</strong>. Исход модели — наличие или отсутствие
+                увеличения КИМ.
+              </p>
+            </div>
+
+            <div class="formula-box">
+              <code>
+                z = -6.50190 + 2.24394·Бол_нерв_сист + 1.68547·Возр_мт_30 +
+                1.55496·ИВЛ - 2.22704·Ишем_мозг + 4.56832·масса_менее_2500 +
+                1.91521·ОАП_гем + 2.40018·СВ + 1.86812·Энд_заб_мат +
+                2.94474·ЭНМТ - 1.79638·ЭНМТ_и_ОНМТ
+              </code>
+              <code>p = 1 / (1 + e<sup>-z</sup>)</code>
+            </div>
+
+            <div id="coefficients-table" class="coefficients-table"></div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

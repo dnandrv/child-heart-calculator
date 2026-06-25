@@ -1,21 +1,10 @@
 (function attachCalculator(global) {
   const FIELD_CONFIG = {
-    nervSystemDisease: {
-      label: "Заболевания нервной системы",
-      code: "Бол_нерв_сист",
-      description: "Поставьте галочку, если этот фактор был.",
-      coefficient: 2.24394,
-      control: "checkbox",
-      options: [
-        { value: 0, label: "0" },
-        { value: 1, label: "1" },
-      ],
-    },
-    gestationalAge30: {
-      label: "Возраст матери 30 лет и старше",
+    maternalAgeOver30: {
+      label: "Возраст матери старше 30 лет",
       code: "Возр_мт_30",
-      description: "Поставьте галочку, если маме было 30 лет или больше.",
-      coefficient: 1.68547,
+      description: "Поставьте галочку, если матери было старше 30 лет.",
+      coefficient: 1.33326,
       control: "checkbox",
       options: [
         { value: 0, label: "0" },
@@ -26,52 +15,29 @@
       label: "Искусственная вентиляция легких",
       code: "ИВЛ",
       description: "Поставьте галочку, если ребёнку проводилась ИВЛ.",
-      coefficient: 1.55496,
+      coefficient: 1.00704,
       control: "checkbox",
       options: [
         { value: 0, label: "0" },
         { value: 1, label: "1" },
       ],
     },
-    cerebralIschemia: {
-      label: "Гипоксически-ишемическое поражение ЦНС",
+    cerebralIschemiaGrade2: {
+      label: "Гипоксически-ишемическое поражение ЦНС 2 степени",
       code: "Ишем_мозг",
-      description: "Выберите вариант: нет, ГИП ЦНС I степени или ГИП ЦНС II степени.",
-      coefficient: -2.22704,
-      control: "select",
+      description: "Поставьте галочку только если в исходных данных указана ГИП ЦНС 2 степени.",
+      coefficient: 0.94841,
+      control: "checkbox",
       options: [
-        { value: 0, label: "0 — нет" },
-        { value: 1, label: "1 — да, ГИП ЦНС I степени" },
-        { value: 2, label: "2 — да, ГИП ЦНС II степени" },
+        { value: 0, label: "0" },
+        { value: 1, label: "1" },
       ],
     },
     lowBirthWeight: {
       label: "Масса тела при рождении менее 2500 г",
       code: "масса_менее_2500",
       description: "Поставьте галочку, если масса при рождении была меньше 2500 г.",
-      coefficient: 4.56832,
-      control: "checkbox",
-      options: [
-        { value: 0, label: "0" },
-        { value: 1, label: "1" },
-      ],
-    },
-    hemodynamicPDA: {
-      label: "Гемодинамически значимый открытый артериальный проток",
-      code: "ОАП_гем",
-      description: "Поставьте галочку, если этот фактор был.",
-      coefficient: 1.91521,
-      control: "checkbox",
-      options: [
-        { value: 0, label: "0" },
-        { value: 1, label: "1" },
-      ],
-    },
-    cesareanSection: {
-      label: "Смешанное вскармливание",
-      code: "СВ",
-      description: "Поставьте галочку, если было смешанное вскармливание.",
-      coefficient: 2.40018,
+      coefficient: 2.65588,
       control: "checkbox",
       options: [
         { value: 0, label: "0" },
@@ -82,29 +48,7 @@
       label: "Эндокринные заболевания у матери",
       code: "Энд_заб_мат",
       description: "Поставьте галочку, если у матери были эндокринные заболевания.",
-      coefficient: 1.86812,
-      control: "checkbox",
-      options: [
-        { value: 0, label: "0" },
-        { value: 1, label: "1" },
-      ],
-    },
-    elbw: {
-      label: "Экстремально низкая масса тела при рождении",
-      code: "ЭНМТ",
-      description: "Поставьте галочку, если этот фактор был.",
-      coefficient: 2.94474,
-      control: "checkbox",
-      options: [
-        { value: 0, label: "0" },
-        { value: 1, label: "1" },
-      ],
-    },
-    elbwAndVlbw: {
-      label: "Экстремально или очень низкая масса тела при рождении",
-      code: "ЭНМТ_и_ОНМТ",
-      description: "Поставьте галочку, если ребёнок относился к этой объединённой группе.",
-      coefficient: -1.79638,
+      coefficient: 1.08385,
       control: "checkbox",
       options: [
         { value: 0, label: "0" },
@@ -113,7 +57,7 @@
     },
   };
 
-  const INTERCEPT = -6.5019;
+  const INTERCEPT = -5.3964;
   const FIELD_KEYS = Object.keys(FIELD_CONFIG);
 
   function validateInputs(values) {
@@ -355,6 +299,7 @@
   }
 
   global.FIELD_CONFIG = FIELD_CONFIG;
+  global.INTERCEPT = INTERCEPT;
   global.calculateLogit = calculateLogit;
   global.calculateProbability = calculateProbability;
   global.validateInputs = validateInputs;
